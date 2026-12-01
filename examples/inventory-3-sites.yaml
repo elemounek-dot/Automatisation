@@ -1,0 +1,125 @@
+# =============================================================================
+# Exemple d'inventaire étendu à un troisième site : Thiès (THS).
+# Ce fichier est une démonstration : il n'est pas utilisé par défaut.
+# Copiez-le vers inventory.yaml (ou fusionnez les blocs) pour l'utiliser.
+# =============================================================================
+---
+defaults:
+  port: 22
+  timeout: 20
+  session_timeout: 60
+
+credentials:
+  username_env: NET_USERNAME
+  password_env: NET_PASSWORD
+  secret_env: NET_SECRET
+
+sites:
+  DKR:
+    description: Agence de Dakar
+    vlan: 10
+    vlan_name: DAKAR-ADMIN
+    subnet: 10.10.10.0/24
+    gateway: 10.10.10.1
+  ABJ:
+    description: Agence d'Abidjan
+    vlan: 20
+    vlan_name: ABIDJAN-ADMIN
+    subnet: 10.20.10.0/24
+    gateway: 10.20.10.1
+  THS:
+    description: Agence de Thiès (extension)
+    vlan: 30
+    vlan_name: THIES-ADMIN
+    subnet: 10.30.10.0/24
+    gateway: 10.30.10.1
+
+checks:
+  eigrp:
+    as: 100
+    expected_neighbors: 1
+  pings:
+    - label: PC1 (Dakar) vers PC2 (Abidjan)
+      from: R1-DKR
+      source: 10.10.10.1
+      target: 10.20.10.100
+      repeat: 5
+    - label: PC2 (Abidjan) vers PC1 (Dakar)
+      from: R2-ABJ
+      source: 10.20.10.1
+      target: 10.10.10.100
+      repeat: 5
+
+devices:
+  - name: R1-DKR
+    host: 192.168.10.1
+    site: DKR
+    expected_role: router
+    verify:
+      eigrp: true
+      eigrp_as: 100
+      expected_routes: [10.20.10.0/24, 10.30.10.0/24]
+      interfaces: [GigabitEthernet0/1, GigabitEthernet0/2, GigabitEthernet0/2.10]
+  - name: SW1-CORE
+    host: 192.168.10.11
+    site: DKR
+    expected_role: switch_core
+    verify:
+      vlans: [10]
+      trunk_ports: [GigabitEthernet1/0, GigabitEthernet1/1]
+      access_ports: {GigabitEthernet0/1: 10}
+      interfaces: [GigabitEthernet1/0, GigabitEthernet1/1]
+  - name: SW3-ACC
+    host: 192.168.10.13
+    site: DKR
+    expected_role: switch_access
+    verify:
+      vlans: [10]
+      trunk_ports: [GigabitEthernet1/0]
+      access_ports: {GigabitEthernet0/1: 10}
+      interfaces: [GigabitEthernet1/0, GigabitEthernet0/1]
+  - name: R2-ABJ
+    host: 192.168.10.2
+    site: ABJ
+    expected_role: router
+    verify:
+      eigrp: true
+      eigrp_as: 100
+      expected_routes: [10.10.10.0/24, 10.30.10.0/24]
+      interfaces: [GigabitEthernet0/1, GigabitEthernet0/2, GigabitEthernet0/2.20]
+  - name: SW2-CORE
+    host: 192.168.10.12
+    site: ABJ
+    expected_role: switch_core
+    verify:
+      vlans: [20]
+      trunk_ports: [GigabitEthernet1/0, GigabitEthernet1/1]
+      access_ports: {GigabitEthernet0/1: 20}
+      interfaces: [GigabitEthernet1/0, GigabitEthernet1/1]
+  - name: SW4-ACC
+    host: 192.168.10.14
+    site: ABJ
+    expected_role: switch_access
+    verify:
+      vlans: [20]
+      trunk_ports: [GigabitEthernet1/0]
+      access_ports: {GigabitEthernet0/1: 20}
+      interfaces: [GigabitEthernet1/0, GigabitEthernet0/1]
+  - name: R3-THS
+    host: 192.168.10.3
+    site: THS
+    expected_role: router
+    verify:
+      eigrp: true
+      eigrp_as: 100
+      expected_routes: [10.10.10.0/24, 10.20.10.0/24]
+      interfaces: [GigabitEthernet0/1, GigabitEthernet0/2, GigabitEthernet0/2.30]
+  - name: SW5-ACC
+    host: 192.168.10.15
+    site: THS
+    expected_role: switch_access
+    verify:
+      vlans: [30]
+      trunk_ports: [GigabitEthernet1/0]
+      access_ports: {GigabitEthernet0/1: 30}
+      interfaces: [GigabitEthernet1/0, GigabitEthernet0/1]

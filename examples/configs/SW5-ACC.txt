@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------------------
+# SW5-ACC — switch d'acces de l'agence de Thies (exemple d'extension)
+# PortFast uniquement sur le port PC, jamais sur le trunk.
+# ---------------------------------------------------------------------------
+
+vtp mode transparent
+spanning-tree mode rapid-pvst
+!
+vlan 30
+ name THIES-ADMIN
+!
+interface GigabitEthernet1/0
+ description Uplink trunk vers R3-THS (VLAN 30)
+ switchport mode trunk
+ switchport trunk allowed vlan 30
+ no spanning-tree portfast
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description PC3 - VLAN 30
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+!

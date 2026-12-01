@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------------------
+# R3-THS — routeur de l'agence de Thiès (exemple d'extension)
+# Le management, les comptes et SSH sont supposés déjà configurés.
+# ---------------------------------------------------------------------------
+
+interface GigabitEthernet0/1
+ description Lien inter-agences (a adapter au cablage reel)
+ ip address 192.168.30.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description Trunk 802.1Q vers SW5-ACC
+ no ip address
+ no shutdown
+!
+interface GigabitEthernet0/2.30
+ description Passerelle VLAN 30 - THIES-ADMIN
+ encapsulation dot1Q 30
+ ip address 10.30.10.1 255.255.255.0
+ no shutdown
+!
+router eigrp 100
+ eigrp router-id 192.168.10.3
+ network 10.30.10.0 0.0.0.255
+ network 192.168.30.0 0.0.0.255
+ passive-interface GigabitEthernet0/2.30
+ no auto-summary
+!

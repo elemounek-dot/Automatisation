@@ -86,8 +86,8 @@ Copy-Item .env.example .env
 
 ```ini
 NET_USERNAME=admin
-NET_PASSWORD=CHANGEZ_MOI
-NET_SECRET=CHANGEZ_MOI
+NET_PASSWORD=rsi2026
+NET_SECRET=rsi2026
 ```
 
 En production, ces variables sont injectées par un coffre-fort de secrets ou
@@ -202,9 +202,9 @@ Extrait commenté :
 
 ```yaml
 credentials:
-  username_env: NET_USERNAME     # noms de variables, jamais les valeurs
-  password_env: NET_PASSWORD
-  secret_env: NET_SECRET
+  username_env: admin     # noms de variables, jamais les valeurs
+  password_env: rsi2026
+  secret_env: rsi2026
 
 checks:
   eigrp:

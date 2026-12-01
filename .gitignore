@@ -1,0 +1,40 @@
+﻿# Environnements virtuels
+.venv/
+venv/
+ENV/
+env/
+
+# Secrets (jamais versionnés)
+.env
+*.env
+!.env.example
+secrets.yaml
+secrets.yml
+*.pem
+*.key
+id_rsa*
+
+# Artefacts générés à l'exécution
+logs/
+backups/
+reports/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Éditeurs / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Rapports binaires lourds (les sources et le rapport final restent versionnés)
+rapport/~$*.docx

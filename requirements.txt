@@ -1,0 +1,6 @@
+﻿# Dépendances du projet DevNet Campus
+netmiko>=4.4,<5.0
+PyYAML>=6.0
+
+# Tests
+pytest>=8.0

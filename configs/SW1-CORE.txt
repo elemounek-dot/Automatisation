@@ -1,0 +1,33 @@
+﻿# ---------------------------------------------------------------------------
+# SW1-CORE — switch de cœur, agence de Dakar
+# STP rapid-pvst : portfast uniquement sur le port d'accès (jamais sur les trunks)
+# ---------------------------------------------------------------------------
+
+vtp mode transparent
+spanning-tree mode rapid-pvst
+!
+vlan 10
+ name DAKAR-ADMIN
+!
+interface GigabitEthernet1/0
+ description Trunk vers R1-DKR (VLAN 10)
+ switchport mode trunk
+ switchport trunk allowed vlan 10
+ no spanning-tree portfast
+ no shutdown
+!
+interface GigabitEthernet1/1
+ description Trunk vers SW3-ACC (VLAN 10)
+ switchport mode trunk
+ switchport trunk allowed vlan 10
+ no spanning-tree portfast
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Port d'acces VLAN 10 - PC utilisateur (spare)
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+!

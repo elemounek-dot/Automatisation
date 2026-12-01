@@ -1,0 +1,28 @@
+﻿# ---------------------------------------------------------------------------
+# R2-ABJ — routeur de bordure, agence d'Abidjan
+# Configuration de données uniquement : management, comptes et SSH déjà en place.
+# ---------------------------------------------------------------------------
+
+interface GigabitEthernet0/1
+ description Lien inter-agences 192.168.20.0/24 - vers R1-DKR
+ ip address 192.168.20.2 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description Trunk 802.1Q vers SW2-CORE
+ no ip address
+ no shutdown
+!
+interface GigabitEthernet0/2.20
+ description Passerelle VLAN 20 - ABIDJAN-ADMIN
+ encapsulation dot1Q 20
+ ip address 10.20.10.1 255.255.255.0
+ no shutdown
+!
+router eigrp 100
+ eigrp router-id 192.168.10.2
+ network 10.20.10.0 0.0.0.255
+ network 192.168.20.0 0.0.0.255
+ passive-interface GigabitEthernet0/2.20
+ no auto-summary
+!

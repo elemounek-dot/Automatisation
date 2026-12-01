@@ -1,0 +1,26 @@
+﻿# ---------------------------------------------------------------------------
+# SW3-ACC — switch d'accès, agence de Dakar
+# PC1 est connecté sur GigabitEthernet0/1 (VLAN 10, portfast).
+# ---------------------------------------------------------------------------
+
+vtp mode transparent
+spanning-tree mode rapid-pvst
+!
+vlan 10
+ name DAKAR-ADMIN
+!
+interface GigabitEthernet1/0
+ description Uplink trunk vers SW1-CORE (VLAN 10)
+ switchport mode trunk
+ switchport trunk allowed vlan 10
+ no spanning-tree portfast
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description PC1 - VLAN 10
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+!

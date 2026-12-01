@@ -1,0 +1,33 @@
+﻿# ---------------------------------------------------------------------------
+# SW2-CORE — switch de cœur, agence d'Abidjan
+# STP rapid-pvst : portfast uniquement sur le port d'accès (jamais sur les trunks)
+# ---------------------------------------------------------------------------
+
+vtp mode transparent
+spanning-tree mode rapid-pvst
+!
+vlan 20
+ name ABIDJAN-ADMIN
+!
+interface GigabitEthernet1/0
+ description Trunk vers R2-ABJ (VLAN 20)
+ switchport mode trunk
+ switchport trunk allowed vlan 20
+ no spanning-tree portfast
+ no shutdown
+!
+interface GigabitEthernet1/1
+ description Trunk vers SW4-ACC (VLAN 20)
+ switchport mode trunk
+ switchport trunk allowed vlan 20
+ no spanning-tree portfast
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Port d'acces VLAN 20 - PC utilisateur (spare)
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+!

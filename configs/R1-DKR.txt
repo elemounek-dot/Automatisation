@@ -1,0 +1,29 @@
+﻿# ---------------------------------------------------------------------------
+# R1-DKR — routeur de bordure, agence de Dakar
+# Configuration de données uniquement : la management (Gi0/0), les comptes
+# locaux et SSH sont déjà en place et volontairement absents de ce fichier.
+# ---------------------------------------------------------------------------
+
+interface GigabitEthernet0/1
+ description Lien inter-agences 192.168.20.0/24 - vers R2-ABJ
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description Trunk 802.1Q vers SW1-CORE
+ no ip address
+ no shutdown
+!
+interface GigabitEthernet0/2.10
+ description Passerelle VLAN 10 - DAKAR-ADMIN
+ encapsulation dot1Q 10
+ ip address 10.10.10.1 255.255.255.0
+ no shutdown
+!
+router eigrp 100
+ eigrp router-id 192.168.10.1
+ network 10.10.10.0 0.0.0.255
+ network 192.168.20.0 0.0.0.255
+ passive-interface GigabitEthernet0/2.10
+ no auto-summary
+!

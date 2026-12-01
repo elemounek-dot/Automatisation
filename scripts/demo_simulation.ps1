@@ -4,8 +4,8 @@ $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
 $env:NET_USERNAME = "admin"
-$env:NET_PASSWORD = "Str0ngP@ss"
-$env:NET_SECRET = "Str0ngP@ss"
+$env:NET_PASSWORD = "change-me"
+$env:NET_SECRET = "change-me"
 
 Write-Host "== Tests unitaires et d'intégration ==" -ForegroundColor Cyan
 python -m pytest -q

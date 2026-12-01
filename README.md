@@ -86,8 +86,8 @@ Copy-Item .env.example .env
 
 ```ini
 NET_USERNAME=admin
-NET_PASSWORD=Str0ngP@ss
-NET_SECRET=Str0ngP@ss
+NET_PASSWORD=CHANGEZ_MOI
+NET_SECRET=CHANGEZ_MOI
 ```
 
 En production, ces variables sont injectées par un coffre-fort de secrets ou
